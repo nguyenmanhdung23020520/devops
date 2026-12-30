@@ -7,18 +7,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Code
-        uses: action/checkout1
+        uses: actions/checkout@v4
 
-      - name: Set up Node js
-        uses: action/SetUpNode
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
       - name: Install dependencies
-        uses: npm install
+        run: npm ci
 
-      - name: Install tests
-        uses: npm test
-
+      - name: Run tests
+        run: npm test
 
